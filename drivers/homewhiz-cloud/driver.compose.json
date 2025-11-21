@@ -1,0 +1,61 @@
+{
+  "name": {
+    "en": "HomeWhiz Device",
+    "nl": "HomeWhiz Apparaat"
+  },
+  "class": "other",
+  "capabilities": [],
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "cloud"
+  ],
+  "images": {
+    "small": "/drivers/homewhiz-cloud/assets/images/small.png",
+    "large": "/drivers/homewhiz-cloud/assets/images/large.png",
+    "xlarge": "/drivers/homewhiz-cloud/assets/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "login",
+      "template": "login_credentials",
+      "navigation": {
+        "next": "list_devices"
+      },
+      "options": {
+        "title": {
+          "en": "HomeWhiz Account",
+          "nl": "HomeWhiz Account"
+        },
+        "usernameLabel": {
+          "en": "Email",
+          "nl": "E-mail"
+        },
+        "usernamePlaceholder": {
+          "en": "your@email.com",
+          "nl": "jouw@email.com"
+        },
+        "passwordLabel": {
+          "en": "Password",
+          "nl": "Wachtwoord"
+        },
+        "passwordPlaceholder": {
+          "en": "Password",
+          "nl": "Wachtwoord"
+        }
+      }
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ]
+}

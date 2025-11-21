@@ -1,0 +1,199 @@
+{
+  "id": "com.homewhiz",
+  "version": "0.0.1",
+  "compatibility": ">=12.0.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "HomeWhiz",
+    "nl": "HomeWhiz"
+  },
+  "description": {
+    "en": "Control your Beko, Grundig, and Arcelik smart appliances",
+    "nl": "Bedien je Beko, Grundig en Arcelik slimme apparaten"
+  },
+  "category": [
+    "appliances"
+  ],
+  "permissions": [],
+  "brandColor": "#00A0DC",
+  "tags": {
+    "en": [
+      "beko",
+      "grundig",
+      "arcelik",
+      "washing machine",
+      "dishwasher",
+      "dryer",
+      "air conditioner",
+      "oven",
+      "smart home",
+      "homewhiz"
+    ]
+  },
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Kenneth",
+    "email": "your-email@example.com"
+  },
+  "support": "https://github.com/kepeder/homey-app-homewhiz",
+  "homepage": "https://github.com/kepeder/homey-app-homewhiz",
+  "bugs": {
+    "url": "https://github.com/kepeder/homey-app-homewhiz/issues"
+  },
+  "source": "https://github.com/kepeder/homey-app-homewhiz",
+  "homeyCommunityTopicId": 0,
+  "flow": {
+    "triggers": [
+      {
+        "id": "program_started",
+        "title": {
+          "en": "Program started",
+          "nl": "Programma gestart"
+        },
+        "tokens": [
+          {
+            "name": "program",
+            "type": "string",
+            "title": {
+              "en": "Program name",
+              "nl": "Programma naam"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=homewhiz-cloud"
+          }
+        ]
+      },
+      {
+        "id": "program_finished",
+        "title": {
+          "en": "Program finished",
+          "nl": "Programma voltooid"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=homewhiz-cloud"
+          }
+        ]
+      },
+      {
+        "id": "device_warning",
+        "title": {
+          "en": "Warning triggered",
+          "nl": "Waarschuwing geactiveerd"
+        },
+        "tokens": [
+          {
+            "name": "warning",
+            "type": "string",
+            "title": {
+              "en": "Warning type",
+              "nl": "Waarschuwing type"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=homewhiz-cloud"
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "is_running",
+        "title": {
+          "en": "Is !{{running|not running}}",
+          "nl": "Is !{{actief|niet actief}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=homewhiz-cloud"
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "start_program",
+        "title": {
+          "en": "Start program",
+          "nl": "Start programma"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=homewhiz-cloud"
+          }
+        ]
+      },
+      {
+        "id": "stop_program",
+        "title": {
+          "en": "Stop program",
+          "nl": "Stop programma"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=homewhiz-cloud"
+          }
+        ]
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "id": "homewhiz-cloud",
+      "name": {
+        "en": "HomeWhiz Device",
+        "nl": "HomeWhiz Apparaat"
+      },
+      "class": "other",
+      "capabilities": [],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/homewhiz-cloud/assets/images/small.png",
+        "large": "/drivers/homewhiz-cloud/assets/images/large.png",
+        "xlarge": "/drivers/homewhiz-cloud/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ]
+    }
+  ]
+}

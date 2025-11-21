@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HomeWhiz Settings</title>
+    <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+</head>
+<body>
+    <h1>HomeWhiz Account Settings</h1>
+    <p>Enter your HomeWhiz account credentials to connect your appliances.</p>
+
+    <fieldset>
+        <legend>Account Credentials</legend>
+
+        <div class="field row">
+            <label for="username">Email</label>
+            <input id="username" type="text" value="" placeholder="your-email@example.com" />
+        </div>
+
+        <div class="field row">
+            <label for="password">Password</label>
+            <input id="password" type="password" value="" placeholder="Password" />
+        </div>
+
+        <div class="field row">
+            <button class="right" onclick="onSave()">Save</button>
+        </div>
+    </fieldset>
+
+    <script>
+        function onHomeyReady(Homey) {
+            // Load current settings
+            Homey.get('username', function(err, value) {
+                if (!err && value) {
+                    document.getElementById('username').value = value;
+                }
+            });
+
+            Homey.get('password', function(err, value) {
+                if (!err && value) {
+                    document.getElementById('password').value = value;
+                }
+            });
+
+            Homey.ready();
+        }
+
+        function onSave() {
+            var username = document.getElementById('username').value;
+            var password = document.getElementById('password').value;
+
+            if (!username || !password) {
+                Homey.alert('Please enter both email and password');
+                return;
+            }
+
+            Homey.set('username', username, function(err) {
+                if (err) {
+                    return Homey.alert('Error saving username: ' + err.message);
+                }
+
+                Homey.set('password', password, function(err) {
+                    if (err) {
+                        return Homey.alert('Error saving password: ' + err.message);
+                    }
+
+                    Homey.alert('Settings saved successfully!', 'success');
+                });
+            });
+        }
+    </script>
+</body>
+</html>

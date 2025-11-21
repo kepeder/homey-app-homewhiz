@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(homey app validate:*)",
+      "Bash(brew list:*)",
+      "Bash(/dev/null)",
+      "Bash(convert:*)",
+      "Bash(homey app run:*)",
+      "Bash(homey app build:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

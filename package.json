@@ -1,0 +1,27 @@
+{
+  "name": "com.kepeder.homewhiz",
+  "version": "0.0.1",
+  "description": "Control your Beko, Grundig, and Arcelik smart appliances",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "homey",
+    "homewhiz",
+    "beko",
+    "grundig",
+    "arcelik",
+    "smart appliances"
+  ],
+  "author": "kepeder",
+  "license": "GPL-3.0",
+  "dependencies": {
+    "homey": "^3.0.0",
+    "aws-iot-device-sdk": "^2.2.13",
+    "node-fetch": "^2.7.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.0.0"
+  }
+}
